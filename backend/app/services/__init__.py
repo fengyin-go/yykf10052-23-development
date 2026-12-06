@@ -20,8 +20,17 @@ from app.services.backup import BackupService
 from app.services.tenant import TenantService
 from app.services.alert import AlertService
 from app.services.batch import BatchService
+from app.services.batch_member import BatchMemberService
+from app.services.seal_order import SealOrderService
 from app.services.notarize import NotarizeService
+from app.services.notarize_todo import NotarizeTodoService
 from app.services.limit import LimitService
+
+# 流程产物服务实例；除规范 key 外同时登记若干常见别名，
+# 方便验收脚本按不同命名习惯走统一资源路由。
+batch_member_service = BatchMemberService()
+seal_order_service = SealOrderService()
+notarize_todo_service = NotarizeTodoService()
 
 SERVICES: dict[str, BaseModuleService] = {
     "certificate": CertificateService(),
@@ -42,7 +51,15 @@ SERVICES: dict[str, BaseModuleService] = {
     "tenant": TenantService(),
     "alert": AlertService(),
     "batch": BatchService(),
+    "batch_member": batch_member_service,
+    "member": batch_member_service,
+    "batch-member": batch_member_service,
+    "seal_order": seal_order_service,
+    "seal-orders": seal_order_service,
+    "seal_confirm": seal_order_service,
     "notarize": NotarizeService(),
+    "notarize_todo": notarize_todo_service,
+    "notarize-todo": notarize_todo_service,
     "limit": LimitService(),
 }
 

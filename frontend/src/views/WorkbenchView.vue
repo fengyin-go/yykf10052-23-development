@@ -6,7 +6,7 @@
         <p class="page-desc">{{ meta.desc }}</p>
       </div>
       <div class="page-actions">
-        <button class="btn primary" data-testid="open-create" type="button" @click="openCreate">
+        <button v-if="meta.creatable !== false" class="btn primary" data-testid="open-create" type="button" @click="openCreate">
           登记{{ meta.entity }}
         </button>
         <button class="btn" data-testid="export" type="button" @click="exportRows">
@@ -27,6 +27,9 @@
         {{ item.status }}：{{ item.count }}
       </span>
     </p>
+
+    <BatchSealPanel v-if="meta.flow === 'batch-seal'" />
+    <NotarizeFlowPanel v-else-if="meta.flow === 'notarize-flow'" />
 
     <form class="filter-bar" @submit.prevent="reload">
       <label v-for="field in filterFields" :key="field" class="filter-item">
@@ -104,6 +107,8 @@ import {
   runAction as applyAction,
 } from '@/api/backend-service'
 import type { EntryRow } from '@/data/types'
+import BatchSealPanel from '@/components/BatchSealPanel.vue'
+import NotarizeFlowPanel from '@/components/NotarizeFlowPanel.vue'
 
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)
